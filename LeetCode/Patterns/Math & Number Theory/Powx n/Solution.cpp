@@ -8,17 +8,18 @@ public:
     }
     double myPow(double x, int n) {
         int val=1;
-        if(n<0){
-            n=abs(n);
-            val=0;
+        long long N = n;
+
+        if(N < 0) {
+            N = -N;
         }
-        if(n==0){
-            return 1;
+
+        double ans = pow(x, N);
+        
+         if(n < 0) {
+            return 1 / ans;
         }
-        double ans=pow(x,n);
-        if(val==0){
-            return 1/ans;
-        }
+
         return ans;
     }
 };
